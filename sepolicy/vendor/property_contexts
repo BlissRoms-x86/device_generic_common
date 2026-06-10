@@ -3,3 +3,6 @@ vendor.recovery.ethernet.dhcp.iface		u:object_r:vendor_recovery_ethernet_dhcp_pr
 
 # Net
 vendor.net.		u:object_r:vendor_net_prop:s0 exact string
+
+# Display
+ro.vendor.get_display_ppi.		u:object_r:vendor_get_display_ppi_prop:s0

@@ -39,6 +39,7 @@ PRODUCT_PACKAGES := \
     sshd \
     tablet-mode \
     wacom-input \
+    get_display_ppi
 
 ifeq ($(IS_GO_VERSION), true)
 

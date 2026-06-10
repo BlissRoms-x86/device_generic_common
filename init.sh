@@ -1068,9 +1068,6 @@ for c in `cat /proc/cmdline`; do
 						[ -n "$DEBUG" ] && set_property debug.logcat 1
 						[ "$DEBUG" = "0" ] || SETUPWIZARD=${SETUPWIZARD:-0}
 						;;
-					DPI=*)
-						set_property ro.sf.lcd_density "$DPI"
-						;;
 					SET_SF_ROTATION=*)
 						set_property ro.sf.hwrotation "$SET_SF_ROTATION"
 						;;

@@ -1,2 +1,5 @@
 # DHCP
 set_prop(vendor_init, vendor_recovery_ethernet_dhcp_prop)
+
+# Properties
+get_prop(vendor_init, vendor_get_display_ppi_prop)

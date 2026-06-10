@@ -25,8 +25,12 @@ on early-init && property:mesa.galliumhud.value=*
 on early-init && property:mesa.galliumhud.period=*
     export GALLIUM_HUD_PERIOD ${mesa.galliumhud.period}
 
+on early-init && property:ro.boot.lcd_density=*
+    setprop ro.sf.lcd_density ${ro.boot.lcd_density}
+
 on init
     write /proc/sys/vm/page-cluster 0
+
 
 on early-fs
     exec u:r:init:s0 -- /system/bin/logwrapper /system/bin/sh /vendor/etc/init.fstab.sh
@@ -37,6 +41,7 @@ on fs
 
 on post-fs
     exec u:r:init:s0 -- /system/bin/logwrapper /system/bin/sh /system/etc/init.sh
+    exec_start vendor.get_display_ppi
 
 on post-fs
     chmod 0664 /dev/ion
@@ -110,6 +115,13 @@ service logcat /system/bin/logcat -b all -v threadtime -f /data/log.txt
 
 service kmsg_fetch /system/bin/sh /system/etc/init.sh kmsg
     class debug
+
+service vendor.get_display_ppi /vendor/bin/get_display_ppi
+    class core
+    user root
+    group root graphics
+    oneshot
+    disabled
 
 service vendor.boot-mode-selection /vendor/bin/boot-mode-selection.sh ${sys.shutdown.requested}
     user root
@@ -193,3 +205,6 @@ on property:vendor.iptsd.device=*
 on property:suspend.device_is_awake=1
     start set_iptsd
     setprop suspend.device_is_awake 0
+
+on late-fs && property:ro.vendor.get_display_ppi.lcd_density=*
+    setprop ro.sf.lcd_density ${ro.vendor.get_display_ppi.lcd_density}
