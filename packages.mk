@@ -146,7 +146,9 @@ PRODUCT_PACKAGES += regulatory.db regulatory.db.p7s
 ## Enable hidden features on Android
 PRODUCT_PACKAGES += \
 	pc.xml \
-	hpe.xml
+	hpe.xml \
+	fakeboot.xml \
+	noble.xml
 
 ifeq ($(USE_BLISS_SETUPWIZARD), true)
 
