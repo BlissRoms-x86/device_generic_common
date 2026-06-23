@@ -1,3 +1,4 @@
 vendor_restricted_prop(vendor_net_prop)
 vendor_restricted_prop(vendor_recovery_ethernet_dhcp_prop)
+vendor_public_prop(vendor_hwc_drm_prop)
 vendor_public_prop(vendor_get_display_ppi_prop)
