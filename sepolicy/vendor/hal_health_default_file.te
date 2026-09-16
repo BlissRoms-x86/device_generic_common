@@ -1,0 +1,3 @@
+# Health HAL - vendor sysfs type for storage health info
+type sysfs_health_management, fs_type, sysfs_type;
+

@@ -14,3 +14,6 @@ r_dir_file(init, vendor_sysfs_dmi_tables)
 
 # BlissOS features bind mount
 allow init vendor_configs_file:file mounton;
+
+# Health HAL - allow init to write storage health sysfs (e.g. discard_max_bytes)
+allow init sysfs_health_management:file w_file_perms;

@@ -1,3 +1,6 @@
 /(vendor|system/vendor)/bin/logwrapper      u:object_r:logwrapper_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider@2\.5-service-google u:object_r:hal_camera_default_exec:s0
 /(vendor|system/vendor)/bin/get_display_ppi		u:object_r:vendor_get_display_ppi_exec:s0
+# Health HAL
+/(vendor|system/vendor)/bin/hw/android\.hardware\.health@2\.0-service\.intel    u:object_r:hal_health_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.health-service\.intel         u:object_r:hal_health_default_exec:s0

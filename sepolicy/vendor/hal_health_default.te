@@ -1,0 +1,22 @@
+# Health HAL
+#
+# Allow reading sysfs_thermal_management
+# (USB-C power delivery chargers under /sys/devices/platform/).
+allow hal_health_default sysfs_thermal_management:file { read open getattr };
+
+# Storage health: allow reading disk stats and eMMC/NVMe health info
+allow hal_health_default sysfs_health_management:dir r_dir_perms;
+allow hal_health_default sysfs_health_management:file r_file_perms;
+allow hal_health_default sysfs_health_management:lnk_file r_file_perms;
+
+# For vsock communication with host battery service in VM environments
+allow hal_health_default self:{ socket vsock_socket } { create read write listen accept bind connect };
+
+# Allow dumpstate to call health HAL via binder
+allow dumpstate hal_health_default:binder call;
+
+# Allow Health HAL to read unlabelled generic sysfs battery nodes across all x86 devices
+allow hal_health_default sysfs:dir { search read open };
+
+# Allow Health HAL to read UCSI (USB Type-C) power supply stats
+allow hal_health_default sysfs_thermal_management:dir search;

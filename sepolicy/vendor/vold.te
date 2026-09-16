@@ -1,2 +1,5 @@
 # vold will access /mnt/vendor/shared for unknown reasons
 allow vold mnt_vendor_file:dir r_dir_perms;
+
+# Health HAL - allow vold to write storage health sysfs (discard_max_bytes)
+allow vold sysfs_health_management:file write;
