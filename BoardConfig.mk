@@ -177,7 +177,8 @@ BOARD_SEPOLICY_DIRS += $(LOCAL_COMMON_TREE)/sepolicy/celadon/thermal \
 						$(LOCAL_COMMON_TREE)/sepolicy/celadon/thermal/thermal-daemon
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(LOCAL_COMMON_TREE)/sepolicy/plat_private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(LOCAL_COMMON_TREE)/sepolicy/public
-BOARD_VENDOR_SEPOLICY_DIRS += device/generic/common/sepolicy/vendor
+BOARD_VENDOR_SEPOLICY_DIRS += device/generic/common/sepolicy/vendor \
+							external/iptsd/android/sepolicy
 
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := $(shell echo | awk '{printf "%.0f", 5.2 * 1000 * 1000 * 1000}')

@@ -802,24 +802,6 @@ function init_hal_sensors()
     set_property config.override_forced_orient ${HAS_SENSORS:-$has_sensors}
 }
 
-function init_hal_surface()
-{
-	case "$PRODUCT" in
-		*Surface*Pro*[4-9]*|*Surface*Book*|*Surface*Laptop*[1-4]*|*Surface*Laptop*Studio*)
-			set_property vendor.iptsd.device "$(iptsd-find-hidraw)"
-			;;
-	esac
-
-	# Handle a seperate case for Surface Pro 5 as it's initially being called
-	# Surface Pro LTE 2017, which gives "Surface Pro" in product_name
-	sku=$(cat /sys/class/dmi/id/product_sku 2>/dev/null)
-	case "$sku" in
-		Surface_Pro_1796|Surface_Pro_1807)
-			# Execute command with hidraw device from iptsd-find-hidraw
-			set_property vendor.iptsd.device "$(iptsd-find-hidraw)"
-			;;
-	esac
-}
 
 function create_pointercal()
 {
@@ -1038,7 +1020,6 @@ function do_bootcomplete()
 	fi
 
 	init_hal_thermal
-	init_hal_surface
 	post_bootcomplete
 }
 

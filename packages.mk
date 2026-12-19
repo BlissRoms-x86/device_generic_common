@@ -163,7 +163,7 @@ PRODUCT_PACKAGES += tput dialog alsa-info.sh tree lspci dmidecode evtest efiboot
 
 # Surface specific
 ifeq ($(BOARD_IS_SURFACE_BUILD),true)
-PRODUCT_PACKAGES += set_iptsd_device iptsd \
+PRODUCT_PACKAGES += iptsd-runner \
                     iptsd-find-hidraw \
                     iptsd-calibrate \
                     iptsd-check-device \
