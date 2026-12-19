@@ -1,0 +1,14 @@
+on early-init
+    mkdir /mnt/vendor/custom_fw 0755 root root
+    mount tmpfs tmpfs /mnt/vendor/custom_fw context=u:object_r:firmware_file:s0
+
+    # Symlink firmware need to link here
+    mkdir /mnt/vendor/custom_fw/brcm 0755 root root
+    symlink "/vendor/firmware/brcm/brcmfmac43241b4-sdio.Intel_Corp.-VALLEYVIEW_C0_PLATFORM.txt.zst" "/mnt/vendor/custom_fw/brcm/brcmfmac43241b4-sdio.Intel Corp.-VALLEYVIEW C0 PLATFORM.txt.zst"
+    symlink "/vendor/firmware/brcm/brcmfmac43340-sdio.ASUSTeK_COMPUTER_INC.-TF103CE.txt.zst" "/mnt/vendor/custom_fw/brcm/brcmfmac43340-sdio.ASUSTeK COMPUTER INC.-TF103CE.txt.zst"
+    symlink "/vendor/firmware/brcm/brcmfmac43362-sdio.ASUSTeK_COMPUTER_INC.-ME176C.txt.zst" "/mnt/vendor/custom_fw/brcm/brcmfmac43241b4-sdio.Intel Corp.-VALLEYVIEW C0 PLATFORM.txt.zst"
+    symlink "/vendor/firmware/brcm/brcmfmac43430a0-sdio.ONDA-V80_PLUS.txt.zst" "/mnt/vendor/custom_fw/brcm/brcmfmac43430a0-sdio.ONDA-V80 PLUS.txt.zst"
+    symlink "/vendor/firmware/brcm/brcmfmac43455-sdio.MINIX-NEO_Z83-4.txt.zst" "/mnt/vendor/custom_fw/brcm/brcmfmac43455-sdio.MINIX-NEO Z83-4.txt.zst"
+    symlink "/vendor/firmware/brcm/brcmfmac43455-sdio.Radxa-ROCK_Pi_X.txt.zst" "/mnt/vendor/custom_fw/brcm/brcmfmac43455-sdio.Radxa-ROCK Pi X.txt.zst"
+    symlink "/vendor/firmware/brcm/brcmfmac4356-pcie.Intel_Corporation-CHERRYVIEW_D1_PLATFORM.txt.zst" "/mnt/vendor/custom_fw/brcm/brcmfmac4356-pcie.Intel Corporation-CHERRYVIEW D1 PLATFORM.txt.zst"
+    symlink "/vendor/firmware/brcm/brcmfmac4356-pcie.Xiaomi_Inc-Mipad2.txt.zst" "/mnt/vendor/custom_fw/brcm/brcmfmac4356-pcie.Xiaomi Inc-Mipad2.txt.zst"

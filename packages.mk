@@ -178,3 +178,18 @@ PRODUCT_PACKAGES += \
 
 # A collection of scripts at scripts/
 PRODUCT_PACKAGES += blisspath boot-mode-selection.sh recovery.bms.sh
+
+PRODUCT_PACKAGES += amd-ucode \
+                    linux-firmware-amdgpu \
+                    linux-firmware-atheros \
+                    linux-firmware-broadcom \
+                    linux-firmware-cirrus \
+                    linux-firmware-intel \
+                    linux-firmware-marvell \
+                    linux-firmware-mediatek \
+                    linux-firmware-mellanox \
+                    linux-firmware-nvidia \
+                    linux-firmware-other \
+                    linux-firmware-radeon \
+                    linux-firmware-realtek \
+                    linux-firmware-silead
