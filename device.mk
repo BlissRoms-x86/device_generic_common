@@ -169,6 +169,9 @@ ifeq ($(BOARD_IS_GO_BUILD),true)
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-go
 endif
 
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/intel/libsensors
+
 # Force sdcardfs to use esdfs instead
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.sys.sdcardfs=false \
