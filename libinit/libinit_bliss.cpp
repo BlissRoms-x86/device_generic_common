@@ -6,17 +6,13 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
-#include <android-base/parseint.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
 #include <sys/mount.h>
 #include <unistd.h>
 #include <fstream>
-#include <dirent.h>
-#include <cmath>
 
 #include "libinit_bliss.h"
-#include "libinit_utils.h"
 
 using android::base::GetProperty;
 
@@ -81,67 +77,9 @@ static void BindMount(const std::string& source_name, const std::string& target_
     }
 }
 
-static void set_battery_capacity() {
-    std::unique_ptr<DIR, decltype(&closedir)> dir(opendir("/sys/class/power_supply"), closedir);
-    if (!dir) return;
-
-    struct dirent* entry;
-    while ((entry = readdir(dir.get()))) {
-        if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..")) continue;
-
-        std::string path = std::string("/sys/class/power_supply/") + entry->d_name;
-        std::string type;
-        if (android::base::ReadFileToString(path + "/type", &type)) {
-            type = android::base::Trim(type);
-            if (type == "Battery") {
-                std::string capacity_str;
-                int capacity_uah = 0;
-                bool is_energy = false;
-
-                if (android::base::ReadFileToString(path + "/charge_full_design", &capacity_str) ||
-                    android::base::ReadFileToString(path + "/charge_full", &capacity_str)) {
-                    capacity_str = android::base::Trim(capacity_str);
-                    android::base::ParseInt(capacity_str, &capacity_uah);
-                } else if (android::base::ReadFileToString(path + "/energy_full_design", &capacity_str) ||
-                           android::base::ReadFileToString(path + "/energy_full", &capacity_str)) {
-                    capacity_str = android::base::Trim(capacity_str);
-                    android::base::ParseInt(capacity_str, &capacity_uah);
-                    is_energy = true;
-                }
-
-                if (capacity_uah > 0) {
-                    int capacity_mah = 0;
-                    if (is_energy) {
-                        std::string vol_str;
-                        if (android::base::ReadFileToString(path + "/voltage_min_design", &vol_str)) {
-                            vol_str = android::base::Trim(vol_str);
-                            int vol_uv = 0;
-                            android::base::ParseInt(vol_str, &vol_uv);
-                            if (vol_uv > 0) {
-                                float vol_v = vol_uv / 1000000.0f;
-                                capacity_mah = std::round((capacity_uah / 1000.0f) / vol_v);
-                            }
-                        }
-                    } else {
-                        capacity_mah = capacity_uah / 1000;
-                    }
-
-                    if (capacity_mah > 0) {
-                        property_override("ro.bliss.battery_capacity", std::to_string(capacity_mah));
-                        LOG(INFO) << "Bliss Feature: Set battery capacity to " << capacity_mah << " mAh";
-                    }
-                    break;
-                }
-            }
-        }
-    }
-}
-
 void set_bliss_features() {
 #ifndef __ANDROID_RECOVERY__
     LOG(INFO) << "Initializing BlissOS Features";
-
-    set_battery_capacity();
 
     // PC Mode
     if (CheckFeature("pc_mode", "PC_MODE")) {

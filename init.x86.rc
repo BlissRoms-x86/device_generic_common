@@ -43,6 +43,7 @@ on fs
 on post-fs
     exec u:r:init:s0 -- /system/bin/logwrapper /system/bin/sh /system/etc/init.sh
     exec_start vendor.get_display_ppi
+    exec_start vendor.get_battery_capacity
 
 on post-fs
     chmod 0664 /dev/ion
@@ -116,6 +117,13 @@ service logcat /system/bin/logcat -b all -v threadtime -f /data/log.txt
 
 service kmsg_fetch /system/bin/sh /system/etc/init.sh kmsg
     class debug
+
+service vendor.get_battery_capacity /vendor/bin/get_battery_capacity
+    class core
+    user root
+    group root
+    oneshot
+    disabled
 
 service vendor.get_display_ppi /vendor/bin/get_display_ppi
     class core

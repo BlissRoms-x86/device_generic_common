@@ -1,0 +1,16 @@
+type vendor_get_battery_capacity, domain;
+type vendor_get_battery_capacity_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_get_battery_capacity)
+
+# Log to /dev/kmsg during early boot (before logd is up)
+allow vendor_get_battery_capacity kmsg_device:chr_file { getattr w_file_perms };
+
+# Read /sys/class/power_supply/* (symlinks may resolve to generic sysfs,
+# sysfs_batteryinfo, or sysfs_thermal_management under /sys/devices/platform/)
+r_dir_file(vendor_get_battery_capacity, sysfs)
+r_dir_file(vendor_get_battery_capacity, sysfs_batteryinfo)
+r_dir_file(vendor_get_battery_capacity, sysfs_thermal_management)
+
+# Set ro.bliss.battery_capacity
+set_prop(vendor_get_battery_capacity, bliss_battery_prop)
