@@ -5,5 +5,8 @@ cc_binary {
         "libbase",
         "liblog",
     ],
+    static_libs: [
+        "libc++fs",
+    ],
     vendor: true,
 }
