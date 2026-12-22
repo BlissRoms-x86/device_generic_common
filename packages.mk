@@ -194,3 +194,14 @@ PRODUCT_PACKAGES += amd-ucode \
                     linux-firmware-radeon \
                     linux-firmware-realtek \
                     linux-firmware-silead
+
+# x86 Platform Settings
+PRODUCT_PACKAGES += \
+    X86PlatformSettings
+
+# Companion apps built via vendor/bliss on BlissOS. Uncomment these if
+# porting device/generic/common to another ROM without vendor/bliss:
+# PRODUCT_PACKAGES += \
+#     mesa_overlay_daemon \
+#     MesaOverlay \
+#     Inputctl
