@@ -1,0 +1,10 @@
+# x86 Platform Settings
+#
+# Public property types for x86 platform tunables (c2.ffmpeg, Mesa GalliumHUD,
+# and the app's durable persist.vendor.x86.* store). Declaring them as
+# system_public_prop allows both platform domains (system_app, appdomain,
+# surfaceflinger, mediaserver) and vendor HALs (hal_codec2_server,
+# hal_graphics_composer_server) to access them under Treble rules.
+
+system_public_prop(x86_platform_prop)
+system_public_prop(bliss_ffmpeg_prop)

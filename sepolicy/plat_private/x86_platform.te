@@ -1,0 +1,40 @@
+# x86 Platform Settings
+#
+# Grants system_app (the UID domain of X86PlatformSettings) write access to
+# x86_platform_prop and bliss_ffmpeg_prop, and grants read access to every
+# consumer that reads Mesa GalliumHUD or c2.ffmpeg properties.
+
+# X86PlatformSettings runs as system_app.
+set_prop(system_app, x86_platform_prop)
+set_prop(system_app, bliss_ffmpeg_prop)
+
+# Mesa / GalliumHUD runs inside apps, SystemUI, SurfaceFlinger, bootanim, and
+# the graphics composer.
+get_prop(appdomain, x86_platform_prop)
+get_prop(bootanim, x86_platform_prop)
+get_prop(hal_graphics_composer_server, x86_platform_prop)
+get_prop(surfaceflinger, x86_platform_prop)
+get_prop(system_server, x86_platform_prop)
+
+# c2.ffmpeg, OMX, mediaserver, and mediaextractor read codec tunables and
+# media.sf.hwaccel.
+get_prop(hal_codec2_server, x86_platform_prop)
+get_prop(hal_codec2_server, bliss_ffmpeg_prop)
+get_prop(hal_omx_server, x86_platform_prop)
+get_prop(hal_omx_server, bliss_ffmpeg_prop)
+get_prop(mediaextractor, x86_platform_prop)
+get_prop(mediaextractor, bliss_ffmpeg_prop)
+get_prop(mediaserver, x86_platform_prop)
+get_prop(mediaserver, bliss_ffmpeg_prop)
+
+# vendor_init may mirror or inspect vendor.* properties at boot.
+get_prop(vendor_init, x86_platform_prop)
+get_prop(vendor_init, bliss_ffmpeg_prop)
+
+# GalliumHUD's aggregate CPU counter connects to mesa_overlay_daemon over
+# @mesa_overlay_stat. MesaOverlay already allows untrusted_app; extend this
+# to all non-isolated app domains plus SurfaceFlinger and system_server so
+# GLES apps across target SDKs and system UI can read the CPU counter too.
+allow { appdomain -isolated_app } mesa_overlay_daemon:unix_stream_socket connectto;
+allow surfaceflinger mesa_overlay_daemon:unix_stream_socket connectto;
+allow system_server mesa_overlay_daemon:unix_stream_socket connectto;

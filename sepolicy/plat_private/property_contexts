@@ -1,0 +1,17 @@
+# x86 Platform Settings: c2.ffmpeg codec options, read by
+# external/stagefright-plugins and written by the app.
+vendor.ffmpeg-codec2.			u:object_r:x86_platform_prop:s0
+vendor.ffmpeg.loglevel			u:object_r:x86_platform_prop:s0
+persist.ffmpeg-codec2.pixel_format	u:object_r:x86_platform_prop:s0
+
+# Mesa GalliumHUD options. MesaOptions writes the plain name and the .001,
+# .002, ... split form; the prefix match covers both.
+vendor.mesa.				u:object_r:x86_platform_prop:s0
+
+# The app's own durable state, mirrored into the live properties above via
+# init.x86_platform.rc and BootReceiver.
+persist.vendor.x86.			u:object_r:x86_platform_prop:s0
+
+# Master FFmpeg HW acceleration toggle, shared by stagefright-plugins
+# (extractor, OMX, and c2.ffmpeg).
+media.sf.hwaccel			u:object_r:bliss_ffmpeg_prop:s0
