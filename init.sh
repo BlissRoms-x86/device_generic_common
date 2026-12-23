@@ -399,11 +399,10 @@ function init_hal_gralloc()
 			HWC=${HWC:-drm_minigbm}
 			;&
 		*i915)
-			I915_GPU_GEN=$(cat /sys/kernel/debug/dri/${GPU_OVERRIDE#card}/i915_capabilities 2>/dev/null |
-				grep -e 'gen' -e 'graphics version' |
-				awk '{print $NF}')
+			I915_GPU_GEN=$(awk '/graphics version/ {sub(/\..*/, "", $NF); print $NF; exit}' \
+				/sys/kernel/debug/dri/${GPU_OVERRIDE#card}/i915_capabilities 2>/dev/null)
 
-			if [ "$I915_GPU_GEN" -lt 9 ]; then
+			if [ -n "$I915_GPU_GEN" ] && [ "$I915_GPU_GEN" -lt 9 ]; then
 				set_property vendor.hwc.drm.avoid_using_alpha_bits_for_framebuffer 1
 				set_property vendor.hwc.drm.disable_planes 1
 			fi
@@ -625,7 +624,7 @@ function init_hal_vulkan()
 	if [ "$HWACCEL" != "0" ]; then
 		case "$GPU" in
 			*i915)
-				if [ "$I915_GPU_GEN" -lt 9 ]; then
+				if [ -n "$I915_GPU_GEN" ] && [ "$I915_GPU_GEN" -lt 9 ]; then
 					VULKAN=${VULKAN:-intel_hasvk}
 				else
 					VULKAN=${VULKAN:-intel}
