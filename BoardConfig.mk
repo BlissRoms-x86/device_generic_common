@@ -115,6 +115,7 @@ BOARD_MESA3D_MESON_ARGS := -Dallow-kcmp=enabled -Dmesa-clc=system -Dprecomp-comp
 BUILD_EMULATOR_OPENGL := true
 
 BOARD_KERNEL_CMDLINE := $(if $(filter x86_64,$(TARGET_ARCH) $(TARGET_KERNEL_ARCH)),, vmalloc=192M)
+BOARD_KERNEL_CMDLINE += androidboot.boot_devices=any
 TARGET_KERNEL_DIFFCONFIG := device/generic/common/selinux_diffconfig
 
 # Atom specific
