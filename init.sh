@@ -412,6 +412,17 @@ function init_hal_gralloc()
 		*amdgpu|*vmwgfx*|*xe)
 			GRALLOC=${GRALLOC:-minigbm}
 			HWC=${HWC:-drm_minigbm}
+			if [ -d "/sys/class/kfd/kfd/topology/nodes/" ]; then
+				for prop_file in /sys/class/kfd/kfd/topology/nodes/*/properties; do
+					if [ -f "$prop_file" ]; then
+						gfx_ver=$(grep "gfx_target_version" "$prop_file" | awk '{print $2}')
+						if [ -n "$gfx_ver" ] && [ "$gfx_ver" -ge 100300 ]; then
+							set_property vendor.hwc.drm.client_small_buffers 1
+							break
+						fi
+					fi
+				done
+			fi
 			;&
 		*radeon)
 			# Remove when Virtualbox got svga working well
